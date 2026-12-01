@@ -3,25 +3,25 @@
   "screw_count": 3,
   "label": "A",
   "evidence": {
-    "image": "faulty.png",
+    "image": "../examples/faulty.png",
     "screw_regions": [
       [
-        121,
+        120,
         116,
-        39,
-        39
+        44,
+        43
       ],
       [
-        481,
+        480,
         116,
-        39,
-        39
+        44,
+        43
       ],
       [
-        121,
+        120,
         286,
-        39,
-        39
+        44,
+        43
       ]
     ],
     "label_region": [

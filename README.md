@@ -36,7 +36,7 @@ node src/cli.js --image examples/good.png --json results/custom.json --marked re
 
 ![İki sentetik demo görselinin işaretli ekran görüntüsü](results/demo_overview.png)
 
-Yeşil kutular bulunan vidaları, mavi kutu etiket bölgesini gösterir. Eksik vida konumu bir vida bölgesi olarak raporlanmaz. Koordinatlar `[x, y, genişlik, yükseklik]` biçimindedir ve sol üst köşe `(0,0)` kabul edilir. Örnek JSON:
+Yeşil kutular bulunan vidaları, mavi kutu etiket bölgesini gösterir. Eksik vida konumu bir vida bölgesi olarak raporlanmaz. Koordinatlar `[x, y, genişlik, yükseklik]` biçimindedir ve sol üst köşe `(0,0)` kabul edilir. `evidence.image`, JSON dosyasının bulunduğu klasöre göreli yoldur; böylece başka bir uygulama görseli doğrudan açabilir. Örnek JSON:
 
 ```json
 {
@@ -44,7 +44,7 @@ Yeşil kutular bulunan vidaları, mavi kutu etiket bölgesini gösterir. Eksik v
   "screw_count": 3,
   "label": "A",
   "evidence": {
-    "image": "faulty.png",
+    "image": "../examples/faulty.png",
     "screw_regions": [[121, 116, 39, 39], [481, 116, 39, 39], [121, 286, 39, 39]],
     "label_region": [275, 165, 90, 95]
   },
@@ -54,16 +54,27 @@ Yeşil kutular bulunan vidaları, mavi kutu etiket bölgesini gösterir. Eksik v
 
 ## Yöntem
 
-1. 640×440 piksel, sabit kamera açısı ve iyi ışık varsayılır. Dört beklenen vida konumunun çevresinde koyu pikseller ölçülür. Eşik ve boyut ölçütleriyle vida varlığı belirlenir; görülen koyu disklerin kutuları kanıt olarak kaydedilir.
-2. Sabit etiket alanındaki koyu şekil 5×7 hücreye örneklenir ve A/B şablonlarıyla karşılaştırılır. Yeterli yakınlık ve iki sınıf arasında yeterli fark yoksa `label: null` döner.
-3. Kararsız vida gözleminde `screw_count: null`; okunamayan etikette `label: null` ve her iki durumda `uncertain: true` döner. Boyutu farklı görselde iki değer de `null` olur.
+1. 640×440 piksel ve yaklaşık sabit kamera açısı varsayılır. Plakanın kenarı iki tarama çizgisinde bulunur; böylece küçük kadraj kaymalarında vida ve etiket bölgeleri birlikte taşınır.
+2. Her vida konumunda yerel arka plana göre koyu pikseller ölçülür. Eşik ve boyut ölçütleriyle vida varlığı belirlenir; görülen koyu disklerin kutuları kanıt olarak kaydedilir.
+3. Etiket bölgesindeki koyu şekil yerel zemin parlaklığına göre ayrılır, 5×7 hücreye örneklenir ve A/B şablonlarıyla karşılaştırılır. Yeterli yakınlık ve iki sınıf arasında yeterli fark yoksa `label: null` döner.
+4. Plaka bulunamazsa veya vida gözlemi kararsızsa `screw_count: null`; okunamayan etikette `label: null` döner. Bu durumlarda `uncertain: true` olur.
+
+## Uzman ekranıyla birlikte kullanım
+
+İki repo yan yana klonlandıysa önce bu repoda `node src/demo.js` çalıştırın. Sonra [API ve uzman ekranı reposunda](https://github.com/HamerOfficial/API_ve_uzman_ekran) şu komutu çalıştırın:
+
+```bash
+python app.py --expected examples/hatali/expected.json --observed ../demo01-image-processing-inspector/results/observed_faulty.json
+```
+
+Bu komutun `expected.json` dosyası uzman ekranı reposunun örnek verisidir; gerçek PDF çıkarımı değildir. Bu repodaki JSON, görseli `../examples/faulty.png` yoluyla işaret eder. Uzman ekranı bu yolu `observed.json` konumuna göre çözer. Hatalı örnekte iki çelişki ve işaretli fotoğraf görünmelidir.
 
 ## Sınırlamalar
 
-- Kod yalnızca tek ürün, bu kamera geometrisi, 640×440 çözünürlük, PNG biçimi ve A/B etiketi için tasarlandı. Genel amaçlı OCR veya vida dedektörü değildir.
+- Kod yalnızca tek ürün, bu kamera geometrisi, 640×440 çözünürlük, PNG biçimi ve A/B etiketi için tasarlandı. Plaka kayması ve parlaklık değişimi küçük aralıklarda test edildi; genel amaçlı OCR veya vida dedektörü değildir.
 - Etiket sınıflandırıcısı blok harf biçimine dayanır; farklı yazı tipi, dönme, bulanıklık, parlama veya örtülme sonucu belirsizlik üretebilir. Gerçek kamera fotoğraflarında doğrulanmadı.
 - Vida kararındaki eşikler sentetik örneğe ayarlandı. Gerçek veride eksik vida ile yoğun gölge veya parlama karışabilir. Gerçek veri için ölçüm ve yeniden ayar gerekir.
-- Başarı oranı iddia edilmez. Testler iki istenen sentetik örneği ve bir okunamayan etiket durumunu kapsar.
+- Başarı oranı iddia edilmez. Testler iki sentetik örneği, kayma ve ışık değişimiyle oluşturulan varyasyonları, plakanın bulunamamasını ve okunamayan etiketi kapsar. Bu testler bağımsız gerçek fotoğraf doğrulaması değildir.
 
 ## Dosyalar
 
