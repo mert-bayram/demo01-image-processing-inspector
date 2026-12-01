@@ -7,7 +7,7 @@
 Node.js 20 veya üzeri yeterlidir; `npm install` ve harici paket gerekmez.
 
 ```bash
-npm run demo
+node src/demo.js
 ```
 
 Bu komut `examples/good.png` ve `examples/faulty.png` sentetik demo görsellerini yeniden oluşturur; `results/` içine JSON, işaretli PNG ve yan yana demo ekran görüntüsü yazar. Beklenen terminal çıktısı:
@@ -17,7 +17,7 @@ good: 4 vida, etiket B, uncertain=false
 faulty: 3 vida, etiket A, uncertain=false
 ```
 
-Testler: `npm test`.
+Testler: `node --test`.
 
 Mevcut, aynı açıdaki bir PNG için:
 
