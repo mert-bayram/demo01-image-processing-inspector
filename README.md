@@ -6,6 +6,8 @@
 
 Node.js 20 veya üzeri yeterlidir; `npm install` ve harici paket gerekmez.
 
+**Windows PowerShell:** `node` komutu tanınmıyorsa [Node.js resmî indirme sayfasından](https://nodejs.org/en/download/) Windows Installer (`.msi`) ile Node.js LTS sürümünü kurun. Kurulumdan sonra PowerShell'i kapatıp yeniden açın. Önce `node --version` ile komutun çalıştığını doğrulayın; ardından bu repo klasörüne geçip aşağıdaki demo komutunu çalıştırın. `gh` ayrı bir araçtır ve yalnızca GitHub'a yükleme için gerekir; gerekirse [GitHub CLI resmî sayfasından](https://cli.github.com/) kurulabilir.
+
 ```bash
 node src/demo.js
 ```
