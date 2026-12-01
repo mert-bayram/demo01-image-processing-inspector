@@ -1,0 +1,11 @@
+{
+  "name": "demo01-photo-observer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "node src/demo.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}
